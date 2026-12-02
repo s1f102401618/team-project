@@ -1,0 +1,339 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    color: #37332e;
+    background: #f8f6f2;
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ヘッダー */
+header {
+    background: white;
+    border-bottom: 1px solid #eee9e1;
+}
+
+.header-inner {
+    max-width: 1200px;
+    width: 90%;
+    height: 80px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #514638;
+}
+
+.logo span,
+footer h2 span {
+    color: #b18b61;
+}
+
+.back-link {
+    font-size: 13px;
+    color: #85745d;
+}
+
+/* ページタイトル */
+.booking-hero {
+    text-align: center;
+    padding: 65px 20px 55px;
+}
+
+.section-label {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #a58a68;
+}
+
+.booking-hero h1 {
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    margin: 8px 0;
+}
+
+.booking-hero p:last-child {
+    font-size: 13px;
+    color: #777;
+}
+
+/* 予約フォーム全体 */
+.booking-container {
+    max-width: 1150px;
+    width: 90%;
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 35px;
+    align-items: start;
+}
+
+.booking-form {
+    background: white;
+    padding: 40px;
+    border: 1px solid #eee9e1;
+}
+
+/* 各入力セクション */
+.form-section {
+    margin-bottom: 55px;
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+}
+
+.step-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #e9e2d8;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+}
+
+.step-heading span {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: #a58a68;
+}
+
+.step-heading h2 {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+/* サービス選択 */
+.service-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.service-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #e5dfd6;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.service-option:hover {
+    background: #faf8f4;
+}
+
+.service-option:has(input:checked) {
+    border: 1px solid #a58a68;
+    background: #faf8f4;
+}
+
+.service-option input {
+    accent-color: #85745d;
+    width: 17px;
+    height: 17px;
+}
+
+.service-option h3 {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.service-option p {
+    font-size: 12px;
+    color: #888;
+    margin: 3px 0;
+}
+
+.service-option strong {
+    font-size: 13px;
+    color: #85745d;
+}
+
+/* 入力欄 */
+.input-group {
+    margin-bottom: 23px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd7cd;
+    background: white;
+    font-size: 13px;
+    font-family: inherit;
+    color: #37332e;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #a58a68;
+}
+
+.input-group textarea {
+    resize: vertical;
+}
+
+/* 料金確認 */
+.booking-summary {
+    background: white;
+    padding: 30px;
+    border: 1px solid #eee9e1;
+    position: sticky;
+    top: 25px;
+}
+
+.booking-summary h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.summary-line {
+    border-top: 1px solid #e9e2d8;
+    margin: 18px 0;
+}
+
+.summary-label {
+    font-size: 11px;
+    color: #999;
+    margin-top: 15px;
+}
+
+#summary-service,
+#summary-duration {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.total-price {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.total-price span {
+    font-size: 12px;
+    color: #777;
+}
+
+.total-price strong {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #716047;
+}
+
+.summary-note {
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+}
+
+#reserve-button {
+    width: 100%;
+    border: none;
+    background: #85745d;
+    color: white;
+    padding: 16px;
+    margin-top: 25px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+#reserve-button:hover {
+    background: #5c4d3b;
+}
+
+.summary-footer {
+    font-size: 11px;
+    color: #999;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* フッター */
+footer {
+    background: #37332e;
+    color: white;
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+footer > p {
+    font-size: 12px;
+    color: #ccc;
+}
+
+footer .copyright {
+    border-top: 1px solid #555;
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 10px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 850px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .booking-form {
+        padding: 22px;
+    }
+
+    .booking-container {
+        width: 94%;
+    }
+
+    .booking-hero h1 {
+        font-size: 28px;
+    }
+
+    .step-heading h2 {
+        font-size: 17px;
+    }
+}

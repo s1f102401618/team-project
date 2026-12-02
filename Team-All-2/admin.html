@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>予約管理 | LIVIA</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <a href="index.html" class="admin-logo">LIVIA</a>
+    <span>管理者ページ</span>
+  </header>
+
+  <main class="admin-container">
+
+    <div class="admin-title">
+      <div>
+        <p class="admin-label">MANAGEMENT</p>
+        <h1>予約管理</h1>
+      </div>
+      <a href="booking.html" class="back-button">予約ページを見る</a>
+    </div>
+
+    <section class="summary-cards">
+      <div class="summary-card">
+        <p>今月の予約件数</p>
+        <strong id="reservation-count">0件</strong>
+      </div>
+
+      <div class="summary-card">
+        <p>受付中の予約</p>
+        <strong id="active-count">0件</strong>
+      </div>
+
+      <div class="summary-card">
+        <p>今月の予約金額</p>
+        <strong id="revenue-total">0円</strong>
+      </div>
+    </section>
+
+    <section class="calendar-section">
+
+      <div class="calendar-header">
+        <button id="prev-month" class="month-button" type="button">‹</button>
+        <h2 id="current-month">2026年10月</h2>
+        <button id="next-month" class="month-button" type="button">›</button>
+      </div>
+
+      <div class="calendar-layout">
+
+        <div class="calendar-area">
+          <div class="calendar-weekdays">
+            <div>日</div>
+            <div>月</div>
+            <div>火</div>
+            <div>水</div>
+            <div>木</div>
+            <div>金</div>
+            <div>土</div>
+          </div>
+
+          <div id="calendar-days" class="calendar-days">
+            <!-- JavaScriptでカレンダーを表示 -->
+          </div>
+        </div>
+
+        <aside class="day-panel">
+          <div class="day-panel-header">
+            <p>SELECTED DATE</p>
+            <h3 id="selected-date">日付を選択してください</h3>
+          </div>
+
+          <div id="day-reservations" class="day-reservations">
+            <p class="empty-message">カレンダーの日付を押すと、予約が表示されます。</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

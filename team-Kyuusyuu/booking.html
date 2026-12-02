@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>ご予約 | 日々と、</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="日々と ホーム"><span class="brand-mark">日々と、</span><span class="brand-caption">KYUSHU HOME SERVICE</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="メニューを開く">☰</button>
+    <nav class="main-nav" aria-label="メインメニュー"><a href="index.html#services">サービス・料金</a><a href="admin.html">ご予約の確認</a><a class="button button-small" href="index.html">トップへ戻る</a></nav>
+  </header>
+  <main class="page-main">
+    <div class="page-heading"><p class="eyebrow">MAKE A RESERVATION</p><h1>ご予約</h1><p>ご希望の内容をお聞かせください。料金を確認してからお申し込みいただけます。</p></div>
+    <div class="booking-layout">
+      <form class="booking-form" id="booking-form">
+        <fieldset class="form-section">
+          <legend><span class="step-number">01</span>サービスを選ぶ</legend>
+          <label class="field-label" for="service">ご希望のお手伝い</label>
+          <select id="service" name="service" required>
+            <option value="cleaning">お部屋のお掃除 — 3,300円 / 時間</option>
+            <option value="cooking">お料理・作り置き — 3,850円 / 時間</option>
+            <option value="water">水まわりのお掃除 — 4,400円 / 時間</option>
+            <option value="shopping">お買い物代行 — 2,750円 / 時間</option>
+          </select>
+          <label class="field-label" for="duration">ご利用時間</label>
+          <select id="duration" name="duration" required>
+            <option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option>
+          </select>
+        </fieldset>
+        <fieldset class="form-section">
+          <legend><span class="step-number">02</span>日時・地域</legend>
+          <div class="form-row">
+            <div><label class="field-label" for="date">ご希望日</label><input id="date" name="date" type="date" required></div>
+            <div><label class="field-label" for="time">ご希望時間</label><select id="time" name="time" required><option value="09:00">9:00</option><option value="10:00">10:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="16:00">16:00</option></select></div>
+          </div>
+          <label class="field-label" for="prefecture">お住まいの県</label>
+          <select id="prefecture" name="prefecture" required><option value="">選択してください</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option></select>
+          <label class="field-label" for="address">ご住所（市区町村・番地）</label><input id="address" name="address" type="text" autocomplete="street-address" placeholder="例：福岡市中央区天神 1-2-3" required>
+        </fieldset>
+        <fieldset class="form-section">
+          <legend><span class="step-number">03</span>お客さま情報</legend>
+          <label class="field-label" for="name">お名前</label><input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="form-row">
+            <div><label class="field-label" for="phone">電話番号</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="09012345678" required></div>
+            <div><label class="field-label" for="email">メールアドレス</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <label class="field-label" for="notes">ご要望・連絡事項 <span class="optional">任意</span></label><textarea id="notes" name="notes" rows="4" placeholder="ご希望や事前に伝えておきたいことをご記入ください。"></textarea>
+        </fieldset>
+        <p class="form-disclaimer">お申し込み後、担当者より日程確認のご連絡を差し上げます。このデモではご予約情報はこのブラウザー内に保存されます。</p>
+        <button class="button submit-button" type="submit">内容を確認して予約する <span aria-hidden="true">↗</span></button>
+        <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="booking-aside">
+        <div class="price-summary">
+          <p class="eyebrow">YOUR ESTIMATE</p><h2>料金の目安</h2>
+          <p class="estimate-name" id="estimate-name">お部屋のお掃除</p>
+          <div class="estimate-line"><span>サービス料金</span><span id="estimate-rate">3,300円 × 2時間</span></div>
+          <div class="estimate-total"><span>合計（税込）</span><strong id="estimate-total">6,600<span>円</span></strong></div>
+          <p class="estimate-note">※ 交通費、食材・日用品の購入代金は含まれません。お買い物代行の場合、購入代金は別途ご精算です。</p>
+        </div>
+        <div class="help-card"><span class="help-mark">?</span><h3>予約について</h3><p>ご予約は仮受付です。担当者が内容を確認し、折り返しご連絡いたします。</p><a href="admin.html">ご予約状況を見る <span aria-hidden="true">↗</span></a></div>
+        <a class="back-link" href="index.html">← トップページに戻る</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">日々と、</span><span class="brand-caption">KYUSHU HOME SERVICE</span></a><span>あなたの毎日に、心地よい余白を。</span><small>© 2026 日々と、</small></footer>
+</body>
+</html>

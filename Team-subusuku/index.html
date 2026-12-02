@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>mellow — 暮らしに、余白を。</title>
+  <style>
+    :root {
+      --ink: #242a25;
+      --muted: #777b72;
+      --paper: #f5f2ec;
+      --white: #fffefa;
+      --line: #e4e0d7;
+      --olive: #65705c;
+      --olive-dark: #4b5745;
+      --gold: #b3935f;
+      --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      --sans: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .serif { font-family: var(--serif); }
+    .shell { max-width: 1240px; margin: auto; padding: 0 42px; }
+
+    header {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(36, 42, 37, .1); padding: 0 max(42px, calc((100vw - 1240px) / 2));
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 31px; height: 31px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font: 18px var(--serif); }
+    .brand-name { font: 22px var(--serif); letter-spacing: .12em; }
+    .brand-sub { color: var(--muted); font-size: 9px; letter-spacing: .22em; display: block; margin-top: 2px; }
+    .nav { display: flex; align-items: center; gap: 32px; font-size: 12px; }
+    .nav a { transition: color .2s; }
+    .nav a:hover { color: var(--gold); }
+    .nav .admin-link { color: var(--olive-dark); border: 1px solid var(--line); padding: 10px 15px; }
+
+    .hero { display: grid; grid-template-columns: 1fr .86fr; min-height: 520px; align-items: center; gap: 65px; padding-top: 26px; padding-bottom: 52px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .25em; font-size: 10px; }
+    .hero h1 { font: 400 clamp(38px, 5vw, 61px)/1.55 var(--serif); letter-spacing: .06em; margin: 23px 0 18px; }
+    .hero h1 span { color: var(--olive); }
+    .hero-copy { max-width: 460px; color: var(--muted); line-height: 2.1; font-size: 13px; }
+    .hero-cta { margin-top: 30px; display: inline-flex; gap: 30px; align-items: center; padding: 16px 21px; background: var(--olive-dark); color: white; font-size: 12px; letter-spacing: .12em; }
+    .hero-cta:hover, .submit:hover { background: #394437; }
+    .hero-cta span { font-size: 17px; }
+    .hero-art { position: relative; min-height: 370px; display: grid; place-items: center; }
+    .hero-frame { position: absolute; width: min(100%, 410px); height: 365px; background: #d7d1c5; overflow: hidden; }
+    .hero-frame:before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 38%, rgba(35, 40, 35, .29)), radial-gradient(ellipse at 68% 28%, #eee8d8 0 12%, transparent 12.5%), linear-gradient(115deg, #a5a38f 0 29%, #d2c9b8 30% 54%, #888978 55% 100%); }
+    .hero-frame:after { content: ""; position: absolute; right: 12%; bottom: -1px; width: 45%; height: 60%; background: linear-gradient(90deg, #8b8b77, #a5a38d 46%, #737766); clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); opacity: .8; }
+    .art-label { position: absolute; z-index: 1; bottom: 20px; left: 22px; color: white; font: 15px var(--serif); letter-spacing: .12em; }
+    .hero-stamp { position: absolute; z-index: 2; right: 0; top: 16px; width: 106px; height: 106px; background: var(--white); border-radius: 50%; display: grid; place-items: center; text-align: center; font: 12px/1.7 var(--serif); color: var(--olive); box-shadow: 0 8px 24px #383a3018; }
+    .hero-stamp b { display: block; font-size: 20px; font-weight: 400; }
+    .hero-caption { position: absolute; right: 3px; bottom: 3px; writing-mode: vertical-rl; color: var(--muted); font-size: 9px; letter-spacing: .18em; }
+
+    .promise { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding: 25px 0; }
+    .promise-item { display: flex; justify-content: center; align-items: center; gap: 14px; font: 13px var(--serif); letter-spacing: .08em; }
+    .promise-item + .promise-item { border-left: 1px solid var(--line); }
+    .promise-number { color: var(--gold); font: 20px var(--serif); }
+
+    .section { padding: 88px 0; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading h2 { font: 400 31px var(--serif); letter-spacing: .1em; margin: 12px 0; }
+    .section-heading p { color: var(--muted); font-size: 12px; letter-spacing: .06em; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .service-card { background: var(--white); min-height: 173px; padding: 23px 21px; border: 1px solid transparent; }
+    .service-icon { color: var(--gold); font: 26px var(--serif); }
+    .service-card h3 { font: 17px var(--serif); margin: 18px 0 8px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .plan { background: var(--white); padding: 25px 24px; border: 1px solid var(--line); }
+    .plan.featured { border-color: var(--gold); position: relative; }
+    .plan-tag { color: var(--gold); letter-spacing: .15em; font-size: 9px; }
+    .plan h3 { font: 19px var(--serif); margin: 12px 0; }
+    .plan-price { font: 28px var(--serif); }
+    .plan-price small { font: 11px var(--sans); color: var(--muted); }
+    .plan p { color: var(--muted); line-height: 1.8; font-size: 11px; margin-bottom: 0; }
+    .fine-print { text-align: center; color: var(--muted); font-size: 10px; margin: 23px 0 0; }
+
+    .booking-section { background: #eae7df; }
+    .booking-layout { display: grid; grid-template-columns: 1fr 310px; gap: 25px; align-items: start; max-width: 970px; margin: auto; }
+    .booking-form, .price-box { background: var(--white); padding: 32px; }
+    .form-step { border-bottom: 1px solid var(--line); padding: 0 0 27px; margin-bottom: 27px; }
+    .form-step:last-of-type { border: 0; padding-bottom: 0; margin-bottom: 0; }
+    .step-title { display: flex; align-items: center; gap: 11px; font: 17px var(--serif); margin-bottom: 19px; }
+    .step-num { color: var(--gold); font: 14px var(--serif); }
+    .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .choice { display: flex; align-items: center; gap: 10px; background: #faf9f5; border: 1px solid var(--line); padding: 13px; font-size: 12px; cursor: pointer; }
+    .choice:has(input:checked) { border-color: var(--olive); background: #f5f6f1; }
+    .choice input { accent-color: var(--olive-dark); }
+    .inline-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { border: 1px solid var(--line); padding: 10px 15px; color: var(--muted); background: white; font-size: 11px; }
+    .pill.active { color: var(--olive-dark); border-color: var(--olive); background: #f5f6f1; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; color: var(--muted); font-size: 10px; letter-spacing: .05em; }
+    .field.full { grid-column: 1 / -1; }
+    .field input, .field select { width: 100%; padding: 12px; border: 1px solid var(--line); background: white; color: var(--ink); font-size: 12px; }
+    .field input:focus, .field select:focus { outline: 1px solid var(--olive); }
+    .estimate-label { color: var(--muted); font-size: 11px; letter-spacing: .1em; }
+    .estimate { font: 30px var(--serif); margin: 8px 0 0; }
+    .estimate small { font: 11px var(--sans); color: var(--muted); }
+    .price-details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; margin: 20px 0; color: var(--muted); font-size: 11px; line-height: 2.2; }
+    .price-details div { display: flex; justify-content: space-between; gap: 8px; }
+    .price-note { color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .submit { width: 100%; border: 0; padding: 15px; color: white; background: var(--olive-dark); letter-spacing: .1em; font-size: 12px; margin-top: 21px; }
+    .notice { min-height: 20px; color: var(--olive-dark); font-size: 11px; line-height: 1.7; margin-top: 12px; }
+
+    footer { background: #343a34; color: #eae8df; padding: 38px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .footer-note { color: #babbb2; font-size: 10px; }
+    .admin-view { display: none; min-height: calc(100vh - 82px); padding: 60px 0 90px; }
+    .admin-view.visible { display: block; }
+    .customer-view.hidden { display: none; }
+    .admin-top { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .admin-top h1 { font: 32px var(--serif); margin: 8px 0 0; }
+    .admin-top p { color: var(--muted); font-size: 11px; }
+    .back-link { border: 1px solid var(--line); padding: 11px 15px; background: transparent; font-size: 11px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 25px; }
+    .stat { background: var(--white); padding: 20px; }
+    .stat span { color: var(--muted); font-size: 10px; }
+    .stat strong { display: block; font: 27px var(--serif); margin-top: 9px; }
+    .admin-table { background: var(--white); width: 100%; border-collapse: collapse; font-size: 11px; }
+    .admin-table th, .admin-table td { padding: 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .admin-table th { color: var(--muted); font-weight: 400; }
+    .admin-table select { padding: 8px; border: 1px solid var(--line); background: white; font-size: 10px; }
+    .empty-state { text-align: center; padding: 46px; background: var(--white); color: var(--muted); font-size: 12px; }
+    .storage-note { font-size: 10px; line-height: 1.8; color: var(--muted); margin-top: 17px; }
+
+    @media (max-width: 760px) {
+      .shell { padding: 0 21px; }
+      header { height: 70px; padding: 0 20px; }
+      .nav { gap: 13px; font-size: 10px; }
+      .nav a:nth-child(2) { display: none; }
+      .nav .admin-link { padding: 8px 10px; }
+      .brand-name { font-size: 18px; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 55px; }
+      .hero h1 { font-size: 42px; }
+      .hero-art { min-height: 310px; }
+      .hero-frame { height: 290px; width: 88%; }
+      .hero-stamp { right: 2px; top: 0; width: 88px; height: 88px; }
+      .promise { grid-template-columns: 1fr; gap: 16px; padding: 22px 0; }
+      .promise-item + .promise-item { border: 0; }
+      .section { padding: 65px 0; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card { padding: 18px 15px; min-height: 160px; }
+      .plans { grid-template-columns: 1fr; }
+      .booking-layout { grid-template-columns: 1fr; }
+      .booking-form, .price-box { padding: 22px 18px; }
+      .price-box { order: -1; }
+      .admin-table { display: block; overflow-x: auto; white-space: nowrap; }
+      .stats { gap: 8px; }
+      .stat { padding: 13px; }
+      .stat strong { font-size: 22px; }
+      .admin-top { align-items: start; }
+      .footer-inner { align-items: start; flex-direction: column; gap: 17px; }
+    }
+    @media (max-width: 390px) {
+      .nav { gap: 8px; }
+      .nav a:first-child { display: none; }
+      .option-grid { grid-template-columns: 1fr; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#" aria-label="mellow トップ">
+      <span class="brand-mark">m</span>
+      <span><span class="brand-name">mellow</span><span class="brand-sub">HOME CONCIERGE</span></span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#services">サービス</a>
+      <a href="#plans">料金</a>
+      <a href="#booking">定期予約</a>
+      <a class="admin-link" href="#admin" id="adminNav">管理画面 ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="customer-view" id="customerView">
+      <section class="hero shell">
+        <div>
+          <div class="eyebrow">A little more room in your life</div>
+          <h1>暮らしに、<br><span>余白を。</span></h1>
+          <p class="hero-copy">忙しい毎日に、心地よく整った時間を。mellowは、あなたの暮らしに合わせて家事をお手伝いする定期訪問サービスです。</p>
+          <a class="hero-cta" href="#booking">定期予約をはじめる <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-label="落ち着いた住まいのイメージ">
+          <div class="hero-frame"><span class="art-label">A home, gently cared for.</span></div>
+          <div class="hero-stamp"><span><b>m</b>毎日に、<br>心地よい整いを。</span></div>
+          <span class="hero-caption">YOUR HOME, YOUR RHYTHM</span>
+        </div>
+      </section>
+
+      <div class="shell">
+        <div class="promise">
+          <div class="promise-item"><span class="promise-number">01</span> あなたに合わせた定期訪問</div>
+          <div class="promise-item"><span class="promise-number">02</span> 家事を選べるオーダーメイド</div>
+          <div class="promise-item"><span class="promise-number">03</span> 暮らしに寄り添う専任サポート</div>
+        </div>
+      </div>
+
+      <section class="section shell" id="services">
+        <div class="section-heading">
+          <div class="eyebrow">What we do</div>
+          <h2>必要な家事を、必要な分だけ。</h2>
+          <p>その日のご希望に合わせて、組み合わせてご利用いただけます。</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">01</div><h3>お掃除</h3><p>水まわりやお部屋を、すみずみまで心地よく。</p></article>
+          <article class="service-card"><div class="service-icon">02</div><h3>お買い物</h3><p>日用品や食材など、いつものお買い物をお手伝い。</p></article>
+          <article class="service-card"><div class="service-icon">03</div><h3>お洗濯</h3><p>洗う、干す、たたむ。後回しになりがちな家事を。</p></article>
+          <article class="service-card"><div class="service-icon">04</div><h3>お料理</h3><p>ご希望に合わせた家庭料理や作り置きをご用意。</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="plans" style="background:#eeebe4">
+        <div class="shell">
+          <div class="section-heading">
+            <div class="eyebrow">Plans & pricing</div>
+            <h2>ゆとりをつくる、定期プラン。</h2>
+            <p>訪問時間と頻度を選んで、あなたのペースではじめられます。</p>
+          </div>
+          <div class="plans">
+            <article class="plan"><div class="plan-tag">ESSENTIAL</div><h3>2時間プラン</h3><div class="plan-price">¥12,800<small> / 回</small></div><p>気になる家事をまとめておまかせ。定期訪問の基本プラン。</p></article>
+            <article class="plan featured"><div class="plan-tag">MOST POPULAR</div><h3>3時間プラン</h3><div class="plan-price">¥17,800<small> / 回</small></div><p>複数の家事をバランスよく。ゆとりを感じる人気プラン。</p></article>
+            <article class="plan"><div class="plan-tag">PREMIUM</div><h3>4時間プラン</h3><div class="plan-price">¥22,800<small> / 回</small></div><p>お料理やお掃除など、たっぷり頼みたい方に。</p></article>
+          </div>
+          <p class="fine-print">表示価格は税込の目安です。交通費・食材費等は別途となる場合があります。</p>
+        </div>
+      </section>
+
+      <section class="section booking-section" id="booking">
+        <div class="shell">
+          <div class="section-heading">
+            <div class="eyebrow">Regular reservation</div>
+            <h2>あなたの定期訪問を予約。</h2>
+            <p>曜日と頻度を決めるだけ。ご希望はあとから相談できます。</p>
+          </div>
+          <div class="booking-layout">
+            <form class="booking-form" id="bookingForm">
+              <div class="form-step">
+                <div class="step-title"><span class="step-num">01</span> お手伝いする家事</div>
+                <div class="option-grid">
+                  <label class="choice"><input type="checkbox" name="service" value="お掃除"> お掃除</label>
+                  <label class="choice"><input type="checkbox" name="service" value="お買い物"> お買い物</label>
+                  <label class="choice"><input type="checkbox" name="service" value="お洗濯"> お洗濯</label>
+                  <label class="choice"><input type="checkbox" name="service" value="お料理"> お料理</label>
+                </div>
+              </div>
+              <div class="form-step">
+                <div class="step-title"><span class="step-num">02</span> 訪問プラン・頻度</div>
+                <div class="field-grid" style="margin-bottom:17px">
+                  <label class="field">訪問時間
+                    <select id="duration">
+                      <option value="2">2時間 — ¥12,800 / 回</option>
+                      <option value="3" selected>3時間 — ¥17,800 / 回</option>
+                      <option value="4">4時間 — ¥22,800 / 回</option>
+                    </select>
+                  </label>
+                  <label class="field">訪問頻度
+                    <select id="frequency">
+                      <option value="weekly">毎週</option>
+                      <option value="biweekly" selected>隔週</option>
+                      <option value="monthly">毎月</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="field-grid">
+                  <label class="field">訪問する曜日
+                    <select id="weekday">
+                      <option>月曜日</option><option>火曜日</option><option>水曜日</option>
+                      <option>木曜日</option><option>金曜日</option><option>土曜日</option><option>日曜日</option>
+                    </select>
+                  </label>
+                  <label class="field" id="monthlyOccurrenceField" style="display:none">毎月の週
+                    <select id="monthlyOccurrence">
+                      <option value="第1">第1</option><option value="第2" selected>第2</option>
+                      <option value="第3">第3</option><option value="第4">第4</option><option value="最終">最終</option>
+                    </select>
+                  </label>
+                  <label class="field">ご希望の時間帯
+                    <select id="timeSlot">
+                      <option>午前（9:00〜12:00）</option>
+                      <option>午後（13:00〜16:00）</option>
+                      <option>夕方（16:00〜18:00）</option>
+                    </select>
+                  </label>
+                  <label class="field full">初回訪問の希望日
+                    <input type="date" id="startDate" required>
+                  </label>
+                </div>
+              </div>
+              <div class="form-step">
+                <div class="step-title"><span class="step-num">03</span> ご連絡先</div>
+                <div class="field-grid">
+                  <label class="field">お名前<input id="customerName" name="name" autocomplete="name" required placeholder="例）山田 花子"></label>
+                  <label class="field">メールアドレス<input id="customerEmail" type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+                  <label class="field full">ご住所<input id="customerAddress" name="address" autocomplete="street-address" required placeholder="例）東京都渋谷区..."></label>
+                  <label class="field full">ご要望（任意）<input id="customerNote" name="note" placeholder="気になる箇所やご希望など"></label>
+                </div>
+              </div>
+              <button class="submit" type="submit">定期予約を申し込む</button>
+              <div class="notice" id="bookingNotice" role="status" aria-live="polite"></div>
+            </form>
+
+            <aside class="price-box">
+              <div class="estimate-label">MONTHLY ESTIMATE</div>
+              <div class="estimate" id="monthlyEstimate">¥38,567 <small>/ 月</small></div>
+              <div class="price-details">
+                <div><span>1回あたり</span><span id="perVisit">¥17,800</span></div>
+                <div><span>訪問頻度</span><span id="frequencyLabel">隔週・月約2.17回</span></div>
+                <div><span>サービス</span><span id="serviceLabel">未選択</span></div>
+              </div>
+              <div class="price-note">月額は訪問頻度から算出した目安です。実際のお支払い額・初回訪問日はスタッフからの確認後に確定します。</div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="admin-view" id="adminView">
+      <div class="shell">
+        <div class="admin-top">
+          <div><div class="eyebrow">mellow / operations</div><h1>予約管理</h1><p>お申し込み内容と訪問ステータスを管理します。</p></div>
+          <button class="back-link" id="customerNav">← サービスページへ</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>予約件数</span><strong id="totalCount">0</strong></div>
+          <div class="stat"><span>確認待ち</span><strong id="pendingCount">0</strong></div>
+          <div class="stat"><span>継続中</span><strong id="activeCount">0</strong></div>
+        </div>
+        <div id="reservationList"></div>
+        <p class="storage-note">デモ画面：予約データはこのブラウザー内に保存されます。実サービスでの運用には、スタッフ認証・共有データベース・決済連携が別途必要です。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#"><span class="brand-mark">m</span><span><span class="brand-name">mellow</span><span class="brand-sub">HOME CONCIERGE</span></span></a>
+      <span class="footer-note">© 2025 mellow home concierge. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prices = { "2": 12800, "3": 17800, "4": 22800 };
+      var frequencies = {
+        weekly: { visits: 4.33, label: "毎週・月約4.33回" },
+        biweekly: { visits: 2.17, label: "隔週・月約2.17回" },
+        monthly: { visits: 1, label: "毎月・月1回" }
+      };
+      var storageKey = "mellow-reservations";
+      var form = document.getElementById("bookingForm");
+      var customerView = document.getElementById("customerView");
+      var adminView = document.getElementById("adminView");
+
+      function getReservations() {
+        var stored = localStorage.getItem(storageKey);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function saveReservations(reservations) {
+        localStorage.setItem(storageKey, JSON.stringify(reservations));
+      }
+
+      function selectedServices() {
+        return Array.prototype.slice.call(document.querySelectorAll('input[name="service"]:checked'))
+          .map(function (input) { return input.value; });
+      }
+
+      function updateEstimate() {
+        var amount = prices[document.getElementById("duration").value];
+        var frequency = frequencies[document.getElementById("frequency").value];
+        document.getElementById("monthlyEstimate").innerHTML =
+          "¥" + Math.round(amount * frequency.visits).toLocaleString("ja-JP") + " <small>/ 月</small>";
+        document.getElementById("perVisit").textContent = "¥" + amount.toLocaleString("ja-JP");
+        document.getElementById("frequencyLabel").textContent = frequency.label;
+        document.getElementById("serviceLabel").textContent = selectedServices().join("・") || "未選択";
+      }
+
+      function showAdmin(show) {
+        customerView.classList.toggle("hidden", show);
+        adminView.classList.toggle("visible", show);
+        if (show) renderReservations();
+        window.scrollTo(0, 0);
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+        });
+      }
+
+      function renderReservations() {
+        var reservations;
+        try {
+          reservations = getReservations();
+        } catch (error) {
+          console.error("予約データを読み込めませんでした。", error);
+          document.getElementById("reservationList").textContent = "予約データを読み込めませんでした。ブラウザーの保存データをご確認ください。";
+          return;
+        }
+        document.getElementById("totalCount").textContent = reservations.length;
+        document.getElementById("pendingCount").textContent = reservations.filter(function (item) { return item.status === "確認待ち"; }).length;
+        document.getElementById("activeCount").textContent = reservations.filter(function (item) { return item.status === "継続中"; }).length;
+        var list = document.getElementById("reservationList");
+        if (!reservations.length) {
+          list.innerHTML = '<div class="empty-state">まだ予約はありません。<br>サービスページから予約を申し込むと、ここに表示されます。</div>';
+          return;
+        }
+        var rows = reservations.slice().reverse().map(function (item) {
+          var id = escapeHtml(item.id);
+          return '<tr><td>' + escapeHtml(item.name) + '<br>' + escapeHtml(item.email) + '<br>' + escapeHtml(item.address) + '</td>' +
+            '<td>' + escapeHtml(item.services.join("・") || "未選択") + '<br>' + escapeHtml(item.duration) + '時間 / ' + escapeHtml(item.price) + '</td>' +
+            '<td>' + escapeHtml(item.schedule) + '<br>' + escapeHtml(item.timeSlot) + '<br>初回: ' + escapeHtml(item.startDate) + '</td>' +
+            '<td>' + escapeHtml(item.note || "—") + '</td><td><select class="status-select" data-id="' + id + '">' +
+            ["確認待ち", "継続中", "一時休止", "キャンセル"].map(function (status) {
+              return '<option' + (item.status === status ? " selected" : "") + '>' + status + '</option>';
+            }).join("") + '</select></td></tr>';
+        }).join("");
+        list.innerHTML = '<table class="admin-table"><thead><tr><th>お客様</th><th>サービス / プラン</th><th>訪問予定</th><th>ご要望</th><th>ステータス</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        Array.prototype.forEach.call(list.querySelectorAll(".status-select"), function (select) {
+          select.addEventListener("change", function () {
+            var updated = getReservations().map(function (item) {
+              if (item.id === select.getAttribute("data-id")) item.status = select.value;
+              return item;
+            });
+            saveReservations(updated);
+            renderReservations();
+          });
+        });
+      }
+
+      document.getElementById("duration").addEventListener("change", updateEstimate);
+      document.getElementById("frequency").addEventListener("change", function () {
+        document.getElementById("monthlyOccurrenceField").style.display =
+          this.value === "monthly" ? "flex" : "none";
+        updateEstimate();
+      });
+      document.querySelectorAll('input[name="service"]').forEach(function (input) {
+        input.addEventListener("change", updateEstimate);
+      });
+      document.getElementById("adminNav").addEventListener("click", function (event) {
+        event.preventDefault();
+        showAdmin(true);
+        history.replaceState(null, "", "#admin");
+      });
+      document.getElementById("customerNav").addEventListener("click", function () {
+        showAdmin(false);
+        history.replaceState(null, "", "#");
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var services = selectedServices();
+        var notice = document.getElementById("bookingNotice");
+        if (!services.length) {
+          notice.textContent = "家事内容をひとつ以上お選びください。";
+          return;
+        }
+        var frequency = frequencies[document.getElementById("frequency").value];
+        var duration = document.getElementById("duration").value;
+        var reservation = {
+          id: String(Date.now()),
+          name: document.getElementById("customerName").value.trim(),
+          email: document.getElementById("customerEmail").value.trim(),
+          address: document.getElementById("customerAddress").value.trim(),
+          note: document.getElementById("customerNote").value.trim(),
+          services: services,
+          duration: duration,
+          price: "¥" + prices[duration].toLocaleString("ja-JP") + "/回",
+          frequency: document.getElementById("frequency").value,
+          weekday: document.getElementById("weekday").value,
+          schedule: document.getElementById("frequency").value === "monthly"
+            ? "毎月" + document.getElementById("monthlyOccurrence").value + document.getElementById("weekday").value
+            : (document.getElementById("frequency").value === "weekly" ? "毎週" : "隔週") + "・" + document.getElementById("weekday").value,
+          timeSlot: document.getElementById("timeSlot").value,
+          startDate: document.getElementById("startDate").value,
+          status: "確認待ち"
+        };
+        try {
+          var reservations = getReservations();
+          reservations.push(reservation);
+          saveReservations(reservations);
+          form.reset();
+          document.getElementById("duration").value = "3";
+          document.getElementById("frequency").value = "biweekly";
+          updateEstimate();
+          notice.textContent = "仮予約を受け付けました。日程を確認後、担当者よりご連絡します。";
+        } catch (error) {
+          console.error("予約を保存できませんでした。", error);
+          notice.textContent = "予約を保存できませんでした。ブラウザーの設定をご確認のうえ、もう一度お試しください。";
+        }
+      });
+
+      var dateInput = document.getElementById("startDate");
+      var today = new Date();
+      dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      if (document.getElementById("frequency").value === "monthly") {
+        document.getElementById("monthlyOccurrenceField").style.display = "flex";
+      }
+      updateEstimate();
+      if (window.location.hash === "#admin") showAdmin(true);
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+/* 全体の設定 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background: #f7f5f1;
+  color: #3f3933;
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ヘッダー */
+header {
+  width: 100%;
+  height: 75px;
+  background: #fff;
+  border-bottom: 1px solid #e9e3da;
+}
+
+.header-inner {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #6b5745;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+nav a {
+  color: #51483f;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #a58a6e;
+}
+
+nav .header-button {
+  padding: 10px 22px;
+  background: #6b5745;
+  color: #fff;
+}
+
+nav .header-button:hover {
+  background: #8a735d;
+  color: #fff;
+}
+
+/* メインビジュアル */
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  background:
+    linear-gradient(rgba(35, 29, 23, 0.35), rgba(35, 29, 23, 0.35)),
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85")
+    center / cover no-repeat;
+  color: #fff;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-subtitle {
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  margin-bottom: 25px;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 3px;
+}
+
+.hero-content > p:not(.hero-subtitle) {
+  margin-bottom: 35px;
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+.main-button {
+  display: inline-block;
+  min-width: 190px;
+  padding: 13px 28px;
+  background: #6b5745;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background: #8a735d;
+  transform: translateY(-2px);
+}
+
+/* 共通の見出し */
+.section-title {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.section-title > p {
+  margin-bottom: 10px;
+  color: #a58a6e;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.section-title h2 {
+  margin-bottom: 12px;
+  color: #514334;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.section-title span {
+  color: #81766b;
+  font-size: 13px;
+}
+
+/* コンセプト */
+.concept {
+  padding: 100px 20px;
+  background: #fff;
+}
+
+.concept-content {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #665d53;
+  font-size: 14px;
+  line-height: 2.3;
+  text-align: center;
+}
+
+.concept-content p + p {
+  margin-top: 18px;
+}
+
+/* サービス */
+.service {
+  padding: 100px 30px;
+  background: #f7f5f1;
+}
+
+.service-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee8df;
+}
+
+.service-image {
+  height: 230px;
+  overflow: hidden;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.05);
+}
+
+.service-text {
+  padding: 24px;
+}
+
+.service-text h3 {
+  margin-bottom: 12px;
+  color: #6b5745;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.service-text p {
+  color: #81766b;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.service-button {
+  margin-top: 45px;
+  text-align: center;
+}
+
+/* LIVIAの特徴 */
+.feature {
+  padding: 100px 30px;
+  background: #fff;
+}
+
+.feature-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-item {
+  padding: 35px 28px;
+  background: #f7f5f1;
+  text-align: center;
+}
+
+.feature-item span {
+  display: block;
+  margin-bottom: 15px;
+  color: #a58a6e;
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.feature-item h3 {
+  margin-bottom: 15px;
+  color: #6b5745;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.feature-item p {
+  color: #81766b;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* 料金 */
+.price {
+  padding: 100px 20px;
+  background: #f1ece5;
+}
+
+.price-content {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 45px 30px;
+  background: #fff;
+  border: 1px solid #e9e3da;
+  text-align: center;
+}
+
+.price-service {
+  margin-bottom: 10px;
+  color: #81766b;
+  font-size: 14px;
+}
+
+.price-number {
+  margin-bottom: 12px;
+  color: #6b5745;
+  font-family: Georgia, serif;
+  font-size: 42px;
+}
+
+.price-number span {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+}
+
+.price-note {
+  margin-bottom: 30px;
+  color: #81766b;
+  font-size: 12px;
+}
+
+/* 予約案内 */
+.contact {
+  padding: 90px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.contact .section-title {
+  margin-bottom: 30px;
+}
+
+/* フッター */
+footer {
+  padding: 45px 20px 20px;
+  background: #514334;
+  color: #fff;
+  text-align: center;
+}
+
+.footer-content {
+  margin-bottom: 30px;
+}
+
+footer .logo {
+  color: #fff;
+}
+
+.footer-content p {
+  margin-top: 8px;
+  color: #e0d6ca;
+  font-size: 12px;
+}
+
+.copyright {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d0c4b7;
+  font-size: 11px;
+}
+
+/* タブレット対応 */
+@media (max-width: 850px) {
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  nav {
+    gap: 18px;
+  }
+
+  .hero {
+    min-height: 550px;
+    padding: 70px 8%;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .service-list,
+  .feature-list {
+    gap: 15px;
+  }
+
+  .service-text {
+    padding: 18px;
+  }
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  header {
+    height: auto;
+  }
+
+  .header-inner {
+    padding: 15px 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  nav .header-button {
+    padding: 7px 12px;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 60px 25px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+  }
+
+  .hero-content > p:not(.hero-subtitle) {
+    font-size: 13px;
+  }
+
+  .section-title h2 {
+    font-size: 22px;
+  }
+
+  .concept,
+  .service,
+  .feature,
+  .price {
+    padding: 70px 20px;
+  }
+
+  .concept-content {
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .service-list,
+  .feature-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-image {
+    height: 220px;
+  }
+
+  .feature-item {
+    padding: 28px 22px;
+  }
+
+  .price-number {
+    font-size: 36px;
+  }
+
+  .contact {
+    padding: 70px 20px;
+  }
+}

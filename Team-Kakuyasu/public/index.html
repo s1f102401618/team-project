@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <title>まちの家事おたすけ便｜気軽に頼める家事代行</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="まちの家事おたすけ便 ホーム">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span>まちの家事<br><strong>おたすけ便</strong></span>
+    </a>
+    <a class="header-phone" href="tel:0120000000">☎ 0120-000-000</a>
+    <button class="admin-link" id="admin-open" type="button">スタッフ用</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">近所の人に頼むみたいに、気軽に。</p>
+        <h1>家事の「ちょっと困った」<br>お手伝いします。</h1>
+        <p class="hero-description">掃除も、買い物も、洗濯も、料理も。<br>毎日の暮らしに、手ごろな家事代行を。</p>
+        <a class="button button-primary hero-button" href="#booking">空き時間を見て予約する <span aria-hidden="true">→</span></a>
+        <p class="hero-price">料金は <strong>1回 1,000円〜</strong></p>
+      </div>
+      <div class="hero-art" aria-label="家事をお手伝いするスタッフのイラスト">
+        <div class="sun"></div>
+        <div class="art-card art-card-top">いつもの家事を<br><strong>おまかせ！</strong></div>
+        <div class="person">
+          <div class="hair"></div><div class="face"><span>• •</span><i></i></div>
+          <div class="body"><span class="apron"></span></div>
+          <div class="arm arm-left"></div><div class="arm arm-right"></div>
+        </div>
+        <div class="bucket"><span>✦</span></div>
+        <div class="art-card art-card-bottom">地域密着<br><strong>まごころ対応</strong></div>
+      </div>
+    </section>
+
+    <section class="service-section section-wrap">
+      <div class="section-heading">
+        <p class="eyebrow">OUR SERVICE</p>
+        <h2>こんなお手伝いができます</h2>
+        <p>必要なときに、必要な分だけ。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon icon-clean">🧹</div>
+          <div><h3>おそうじ</h3><p>お部屋・水まわりの掃除など</p><strong>1,500円 <small>/ 1回</small></strong></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon icon-shop">🛍️</div>
+          <div><h3>お買い物</h3><p>日用品や食料品のお買い物</p><strong>1,000円 <small>/ 1回 + 商品代</small></strong></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon icon-laundry">🧺</div>
+          <div><h3>お洗濯</h3><p>洗濯・干す・たたむまで</p><strong>1,500円 <small>/ 1回</small></strong></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon icon-cook">🍳</div>
+          <div><h3>お料理</h3><p>ご家庭向けの作り置きなど</p><strong>1,500円 <small>/ 1回 + 食材費</small></strong></div>
+        </article>
+      </div>
+      <p class="price-note">※ 1回約2時間の料金です。追加料金がある場合は、作業前に必ずご案内します。</p>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="section-wrap booking-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">BOOKING</p>
+          <h2>かんたん予約</h2>
+          <p>空いている日時を選んでください。</p>
+        </div>
+        <div class="booking-layout">
+          <form class="booking-form" id="booking-form">
+            <label class="field">
+              <span class="field-label">お願いしたい家事 <b>必須</b></span>
+              <select name="service" required>
+                <option value="">選んでください</option>
+                <option value="cleaning">おそうじ — 1,500円</option>
+                <option value="shopping">お買い物 — 1,000円 + 商品代</option>
+                <option value="laundry">お洗濯 — 1,500円</option>
+                <option value="cooking">お料理 — 1,500円 + 食材費</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">希望の日にち <b>必須</b></span>
+              <input id="booking-date" name="date" type="date" required>
+            </label>
+            <fieldset class="field time-field">
+              <legend class="field-label">希望の時間 <b>必須</b></legend>
+              <div id="slot-list" class="slot-list"><p class="muted">日にちを選ぶと空き時間が表示されます。</p></div>
+            </fieldset>
+            <div class="form-divider"></div>
+            <label class="field">
+              <span class="field-label">お名前 <b>必須</b></span>
+              <input name="name" type="text" autocomplete="name" maxlength="100" placeholder="例：山田 花子" required>
+            </label>
+            <label class="field">
+              <span class="field-label">電話番号 <b>必須</b></span>
+              <input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="例：090-1234-5678" required>
+            </label>
+            <label class="field">
+              <span class="field-label">お伺いする住所 <b>必須</b></span>
+              <input name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="例：〇〇市〇〇町1-2-3" required>
+            </label>
+            <label class="field">
+              <span class="field-label">伝えておきたいこと <small>任意</small></span>
+              <textarea name="note" rows="3" maxlength="1000" placeholder="気になることがあればご記入ください"></textarea>
+            </label>
+            <p class="privacy-note">お預かりした情報は、予約の確認・訪問のために使用します。</p>
+            <button class="button button-primary submit-button" type="submit">この内容で予約する <span aria-hidden="true">→</span></button>
+            <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="booking-aside">
+            <div class="aside-card">
+              <span class="aside-number">1</span><div><strong>日時を選ぶ</strong><p>空いている時間だけ表示します</p></div>
+              <span class="aside-number">2</span><div><strong>内容を入力</strong><p>お名前と訪問先を教えてください</p></div>
+              <span class="aside-number">3</span><div><strong>予約完了！</strong><p>スタッフから確認のご連絡をします</p></div>
+            </div>
+            <div class="help-card"><span aria-hidden="true">☎</span><div><strong>電話でもご相談ください</strong><p>0120-000-000<br>受付 9:00〜17:00（日曜休み）</p></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise section-wrap">
+      <span class="promise-icon" aria-hidden="true">♡</span>
+      <div><h2>無理なく、気軽に、頼れるご近所さん。</h2><p>料金も内容も、予約前にわかりやすくご説明します。</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">◎</span><span>まちの家事<br><strong>おたすけ便</strong></span></a>
+    <p>地域の暮らしに、ちょっとしたお手伝いを。</p>
+    <small>© まちの家事おたすけ便</small>
+  </footer>
+
+  <dialog id="admin-dialog" class="admin-dialog">
+    <div class="admin-header"><div><p class="eyebrow">STAFF ONLY</p><h2>予約の管理</h2></div><button id="admin-close" class="icon-button" type="button" aria-label="閉じる">×</button></div>
+    <form id="admin-login" class="admin-login">
+      <label class="field"><span class="field-label">管理キー</span><input id="admin-key" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary" type="submit">管理画面を開く</button>
+    </form>
+    <p class="form-message" id="admin-message" role="status" aria-live="polite"></p>
+    <div id="admin-panel" class="admin-panel" hidden>
+      <div class="admin-panel-heading"><p class="muted">予約一覧</p><button class="text-button" id="admin-logout" type="button">ログアウト</button></div>
+      <div id="booking-list" class="booking-list"></div>
+    </div>
+  </dialog>
+</body>
+</html>

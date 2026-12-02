@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご予約 | LIVIA</title>
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">LIVIA<span>.</span></a>
+        <a href="index.html" class="back-link">← ホームに戻る</a>
+    </div>
+</header>
+
+<main>
+    <section class="booking-hero">
+        <p class="section-label">RESERVATION</p>
+        <h1>ご予約</h1>
+        <p>あなたのご希望に合わせて、サービスをお選びください。</p>
+    </section>
+
+    <div class="booking-container">
+
+        <div class="booking-form">
+
+            <section class="form-section">
+                <div class="step-heading">
+                    <span>01</span>
+                    <h2>サービスを選択</h2>
+                </div>
+
+                <div class="service-options">
+                    <label class="service-option">
+                        <input type="radio" name="service" value="お掃除代行" checked>
+                        <div>
+                            <h3>お掃除代行</h3>
+                            <p>リビング・キッチン・浴室など</p>
+                            <strong>8,800円 / 時間</strong>
+                        </div>
+                    </label>
+
+                    <label class="service-option">
+                        <input type="radio" name="service" value="お料理代行">
+                        <div>
+                            <h3>お料理代行</h3>
+                            <p>食事の準備・作り置きなど</p>
+                            <strong>8,800円 / 時間</strong>
+                        </div>
+                    </label>
+
+                    <label class="service-option">
+                        <input type="radio" name="service" value="洗濯・整理整頓">
+                        <div>
+                            <h3>洗濯・整理整頓</h3>
+                            <p>洗濯・収納・お部屋の片付け</p>
+                            <strong>8,800円 / 時間</strong>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="step-heading">
+                    <span>02</span>
+                    <h2>ご希望日時</h2>
+                </div>
+
+                <div class="input-group">
+                    <label for="date">希望日</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="time">希望時間</label>
+                    <select id="time" required>
+                        <option value="">時間を選択してください</option>
+                        <option>09:00</option>
+                        <option>10:00</option>
+                        <option>11:00</option>
+                        <option>12:00</option>
+                        <option>13:00</option>
+                        <option>14:00</option>
+                        <option>15:00</option>
+                        <option>16:00</option>
+                        <option>17:00</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="duration">利用時間</label>
+                    <select id="duration">
+                        <option value="2">2時間</option>
+                        <option value="3">3時間</option>
+                        <option value="4">4時間</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="step-heading">
+                    <span>03</span>
+                    <h2>お客様情報</h2>
+                </div>
+
+                <div class="input-group">
+                    <label for="name">お名前</label>
+                    <input type="text" id="name" placeholder="例：山田 太郎" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">電話番号</label>
+                    <input type="tel" id="phone" placeholder="例：09012345678" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">メールアドレス</label>
+                    <input type="email" id="email" placeholder="例：example@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="address">ご住所</label>
+                    <input type="text" id="address" placeholder="例：東京都板橋区〇〇..." required>
+                </div>
+
+                <div class="input-group">
+                    <label for="message">ご要望・備考（任意）</label>
+                    <textarea id="message" rows="4" placeholder="ご希望や気になる点などをご記入ください"></textarea>
+                </div>
+            </section>
+
+        </div>
+
+        <aside class="booking-summary">
+            <h2>ご予約内容</h2>
+            <div class="summary-line"></div>
+
+            <p class="summary-label">サービス</p>
+            <p id="summary-service">お掃除代行</p>
+
+            <p class="summary-label">利用時間</p>
+            <p id="summary-duration">2時間</p>
+
+            <div class="summary-line"></div>
+
+            <div class="total-price">
+                <span>合計金額（税込）</span>
+                <strong id="total-price">18,590円</strong>
+            </div>
+
+            <p class="summary-note">※交通費990円を含みます。</p>
+
+            <button type="button" id="reserve-button">予約内容を確認する →</button>
+
+            <p class="summary-footer">
+                ご予約内容を送信後、担当者より確認のご連絡をいたします。
+            </p>
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+    <h2>LIVIA<span>.</span></h2>
+    <p>暮らしに、ゆとりを。</p>
+    <p class="copyright">© 2026 LIVIA. All Rights Reserved.</p>
+</footer>
+
+<script src="js/booking.js"></script>
+</body>
+</html>
