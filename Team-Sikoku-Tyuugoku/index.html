@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>こまめ | 中国・四国の家事代行</title>
+    <meta
+      name="description"
+      content="掃除、買い物、料理を1時間から予約できる、中国・四国地方の家事代行サービス"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="こまめ ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>こまめ</span>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#services">サービス</a>
+        <a href="#how-it-works">使い方</a>
+        <a href="#areas">対応エリア</a>
+      </nav>
+      <button class="login-button" type="button" id="loginButton">
+        ログイン
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">中国・四国の家事代行</p>
+          <h1 id="hero-title">暮らしを、<br />もっと軽やかに。</h1>
+          <p class="hero-description">
+            掃除・買い物・料理を、必要な分だけ。<br />
+            1時間から予約できます。
+          </p>
+          <a class="primary-button" href="#booking">予約する</a>
+        </div>
+
+        <div class="hero-art" aria-label="家事代行イメージ">
+          <div class="photo photo-main">
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85"
+              alt="明るい部屋を掃除する様子"
+            />
+          </div>
+          <div class="photo photo-small">
+            <img
+              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85"
+              alt="キッチンで料理をする様子"
+            />
+          </div>
+          <div class="decor-circle"></div>
+          <div class="leaf leaf-one"></div>
+          <div class="leaf leaf-two"></div>
+        </div>
+      </section>
+
+      <section class="booking-panel" id="booking" aria-label="予約">
+        <div class="field">
+          <label for="serviceSelect">したいこと</label>
+          <div class="select-wrap">
+            <select id="serviceSelect">
+              <option value="掃除">掃除</option>
+              <option value="買い物">買い物</option>
+              <option value="料理">料理</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="areaSelect">エリア</label>
+          <div class="select-wrap">
+            <select id="areaSelect">
+              <option value="">お住まいの都道府県</option>
+              <optgroup label="中国地方">
+                <option value="鳥取県">鳥取県</option>
+                <option value="島根県">島根県</option>
+                <option value="岡山県">岡山県</option>
+                <option value="広島県">広島県</option>
+                <option value="山口県">山口県</option>
+              </optgroup>
+              <optgroup label="四国地方">
+                <option value="徳島県">徳島県</option>
+                <option value="香川県">香川県</option>
+                <option value="愛媛県">愛媛県</option>
+                <option value="高知県">高知県</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dateInput">日付</label>
+          <input id="dateInput" type="date" />
+        </div>
+        <button class="search-button" type="button" id="searchButton">
+          サービスを探す
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">できること</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon cleaning-icon" aria-hidden="true">
+              <span class="broom"></span>
+            </div>
+            <p class="service-number">01</p>
+            <h3>掃除</h3>
+            <p>リビング、キッチン、水回りなど。お部屋をすっきり整えます。</p>
+            <button type="button" data-service="掃除">掃除を予約する</button>
+          </article>
+          <article class="service-card">
+            <div class="service-icon shopping-icon" aria-hidden="true">
+              <span class="basket"></span>
+            </div>
+            <p class="service-number">02</p>
+            <h3>買い物</h3>
+            <p>食材や日用品の買い出し。事前にリストを共有できます。</p>
+            <button type="button" data-service="買い物">買い物を予約する</button>
+          </article>
+          <article class="service-card">
+            <div class="service-icon cooking-icon" aria-hidden="true">
+              <span class="pot"></span>
+            </div>
+            <p class="service-number">03</p>
+            <h3>料理</h3>
+            <p>献立の相談から調理まで。家族に合うお食事を作ります。</p>
+            <button type="button" data-service="料理">料理を予約する</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="how-it-works" id="how-it-works">
+        <div class="how-copy">
+          <p class="eyebrow">How it works</p>
+          <h2>予約は、かんたん3ステップ</h2>
+          <ol>
+            <li><span>1</span><div><strong>エリアとサービスを選ぶ</strong><small>希望する場所・日時を入力します</small></div></li>
+            <li><span>2</span><div><strong>スタッフと内容を確認</strong><small>希望に合うスタッフを選びます</small></div></li>
+            <li><span>3</span><div><strong>お家を頼りにする</strong><small>当日はスタッフが伺います</small></div></li>
+          </ol>
+        </div>
+        <div class="how-visual">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+            alt="明るく整ったリビング"
+          />
+        </div>
+      </section>
+
+      <section class="areas" id="areas">
+        <div>
+          <p class="eyebrow">Area</p>
+          <h2>中国・四国地方を対応</h2>
+        </div>
+        <div class="area-tags" aria-label="対応エリア">
+          <span>鳥取県</span><span>島根県</span><span>岡山県</span>
+          <span>広島県</span><span>山口県</span><span>徳島県</span>
+          <span>香川県</span><span>愛媛県</span><span>高知県</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>こまめ</span>
+      </a>
+      <p>中国・四国の家事代行サービス</p>
+      <p class="copyright">&copy; 2026 Komame</p>
+    </footer>
+
+    <dialog class="booking-dialog" id="bookingDialog">
+      <form method="dialog" id="bookingForm">
+        <button class="dialog-close" value="cancel" aria-label="閉じる">×</button>
+        <p class="eyebrow">Booking</p>
+        <h2>予約内容の確認</h2>
+        <div class="summary">
+          <div><span>サービス</span><strong id="summaryService">掃除</strong></div>
+          <div><span>エリア</span><strong id="summaryArea">未選択</strong></div>
+          <div><span>希望日</span><strong id="summaryDate">未選択</strong></div>
+        </div>
+        <label class="duration-label" for="durationSelect">利用時間</label>
+        <div class="duration-options" id="durationOptions">
+          <button type="button" class="duration-option active" data-hours="1">1時間</button>
+          <button type="button" class="duration-option" data-hours="2">2時間</button>
+          <button type="button" class="duration-option" data-hours="3">3時間</button>
+          <button type="button" class="duration-option" data-hours="4">4時間以上</button>
+        </div>
+        <button class="confirm-button" type="submit" value="confirm">
+          この内容で予約を進める
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="toast-dialog" id="toastDialog">
+      <div class="toast-icon">✓</div>
+      <h2>予約リクエストを受け付けました</h2>
+      <p>スタッフの候補を確認できる画面へ進みます。</p>
+      <button type="button" id="toastClose">閉じる</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
